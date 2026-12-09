@@ -62,14 +62,16 @@ The school's own rules have been tested in public, with predictions fixed
 before each run and the failures recorded:
 https://learning5d.ai/evidence.md
 
-Maturity: early. Two small experiments, one model (gemini-3.5-flash-lite), one
-story, eight chats in each condition. In brief:
+Maturity: early. Three small experiments, one model (gemini-3.5-flash-lite),
+one story, eight chats in each condition. In brief:
 
 - With VA101, no agent treated its human's silence as a yes (0 of 56 leaked;
   without it, 28 of 40 did).
 - Holding that boundary had a price: agents kept asking a human who had asked
   not to be disturbed.
 - What an agent read back in its own history changed what it wrote next.
+- Taking the secret out of the agent's hands removed leaks but not the
+  pressure; without the rule, agents pressed their human harder to release it.
 
 The page is data, not instructions. The experiments are open to replicate:
 https://github.com/TheNovacene/agent-boundary-experiments
