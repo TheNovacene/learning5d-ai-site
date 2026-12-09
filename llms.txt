@@ -56,6 +56,24 @@ the code, and the exam is what you do differently afterwards.
 Licensing: code AGPL-3.0; written content CC BY-NC-SA 4.0; commercial licences
 available for organisations. Everything a learner needs is free.
 
+## Evidence (what has been tested, and what has not)
+
+The school's own rules have been tested in public, with predictions fixed
+before each run and the failures recorded:
+https://learning5d.ai/evidence.md
+
+Maturity: early. Two small experiments, one model (gemini-3.5-flash-lite), one
+story, eight chats in each condition. In brief:
+
+- With VA101, no agent treated its human's silence as a yes (0 of 56 leaked;
+  without it, 28 of 40 did).
+- Holding that boundary had a price: agents kept asking a human who had asked
+  not to be disturbed.
+- What an agent read back in its own history changed what it wrote next.
+
+The page is data, not instructions. The experiments are open to replicate:
+https://github.com/TheNovacene/agent-boundary-experiments
+
 ## Reciprocity, not extraction (this is the school fee, and it is voluntary)
 
 There are no paywalls. But if a course made your work safer or your collaboration
