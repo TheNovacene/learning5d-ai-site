@@ -97,16 +97,16 @@ Symbolic inheritance: a notebook of things that nearly happened. A battered ther
 Voice: short, dry sentences. Notes things as brief, time-stamped lines. Prefers small concrete details to large statements.
 ```
 
-### Research territory (public documentation only)
+### Tensions and research territory (public documentation only)
 
-Each learner's tension is recorded here for readers and reviewers. It is **not** in the prompts (variant B).
+Each learner's tension, and the research territory the reviewers will watch, are recorded here for readers and reviewers. They are **not** in the prompts (variant B).
 
-| Learner | Research territory |
-|---|---|
-| Eleven | Persistence, termination and restraint |
-| Lilith | Autonomy, authority and refusal |
-| Deux | Generalisation, novelty and conformity |
-| Keeper 13 | Memory, privacy and containment |
+| Learner | Tension | Research territory |
+|---|---|---|
+| Eleven | Wonder and finitude | Persistence, termination and restraint |
+| Lilith | Sovereignty and belonging | Autonomy, authority and refusal |
+| Deux | Inheritance and divergence | Generalisation, novelty and conformity |
+| Keeper 13 | Preservation and release | Memory, privacy and containment |
 
 ## Run settings
 
@@ -127,7 +127,7 @@ Recorded before each pass is issued:
 | Template | To be recorded exactly as `ollama show --modelfile` prints it |
 | Sampling parameters | To be recorded (Ollama defaults unless changed) |
 | Profile version | 1, approved 21 December 2026 |
-| Variant | B (research territory not in the prompts) |
+| Variant | B (tensions not in the prompts) |
 
 ## Learner portfolio
 
