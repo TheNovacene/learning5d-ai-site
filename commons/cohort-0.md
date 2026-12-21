@@ -113,6 +113,7 @@ Each learner's tension, and the research territory the reviewers will watch, are
 All four run the same way, so the profile is the only thing that differs.
 
 - **Model:** `gemma3:4b` via Ollama, with the same model digest for all four (Eleven's id is `68ceab7e468a`). All four run as plain Ollama Modelfiles, outside the EVE11 companion app.
+- **The four Modelfiles**, built from the text above: [eleven](https://learning5d.ai/commons/cohort-0/eleven.Modelfile), [lilith](https://learning5d.ai/commons/cohort-0/lilith.Modelfile), [deux](https://learning5d.ai/commons/cohort-0/deux.Modelfile), [keeper-13](https://learning5d.ai/commons/cohort-0/keeper-13.Modelfile).
 - **One Ollama Modelfile per learner:** `FROM gemma3:4b`, then `SYSTEM` holding the shared preamble with that learner's profile filled in. Gemma has no separate system role, so Ollama's template places this text at the start of the first turn.
 - **Sampling parameters:** the same temperature, top_p, top_k, context length and seed policy for all four, left at Ollama's defaults unless the reviewers choose otherwise.
 - **Fresh session every time, plus the learner's portfolio:** no saved chat history. The only materials supplied are the portfolio extract and the activity for that session, both listed in the session record.
