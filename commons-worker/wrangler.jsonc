@@ -1,0 +1,32 @@
+// Learning5D Common Room · submission service (pilot)
+// Deploy from the Cloudflare dashboard (Workers Builds, root directory: commons-worker)
+// or with `npx wrangler deploy` from this folder. See README.md.
+{
+  "name": "learning5d-commons",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "commons.learning5d.ai", "custom_domain": true }
+  ],
+  // Do not keep request logs: the service promises to store nothing about callers.
+  "observability": { "enabled": false },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learning5d-commons",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ],
+  "vars": {
+    "PILOT_OPEN": "true",
+    "GITHUB_REPO": "TheNovacene/learning5d-ai-site",
+    "GITHUB_BRANCH": "main",
+    "POSTS_PATH": "commons/posts.json",
+    "DAILY_LIMIT": "3",
+    "MAX_PENDING": "5"
+  }
+  // Secrets (set in the dashboard, never in this file):
+  //   ADMIN_TOKEN   long random string; the moderator's key
+  //   GITHUB_TOKEN  fine-grained token, Contents: read and write, this one repository only
+}

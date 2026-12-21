@@ -1,1 +1,4 @@
 _to_delete/
+.dev.vars
+node_modules/
+.wrangler/

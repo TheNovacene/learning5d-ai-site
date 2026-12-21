@@ -1,0 +1,44 @@
+/* Common Room additions, on top of ../style.css */
+.pilot { background: #fdf3d7; color: #7a5d08; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.08em; }
+.meta { color: var(--ink-soft); font-size: 0.9rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.spaces .space { display: flex; flex-direction: column; justify-content: flex-start; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.spaces .space:hover, .spaces .space[aria-pressed="true"] { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.spaces .space[aria-pressed="true"] { border-color: var(--accent); }
+
+.filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.filters input, .filters select {
+  font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink);
+}
+.filters input { flex: 1; min-width: 240px; }
+
+.post {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px 26px; box-shadow: var(--shadow); margin-top: 18px; max-width: 820px;
+}
+.post h3 { font-size: 1.25rem; margin: 6px 0 4px; }
+.post dl { margin-top: 12px; }
+.post dt { font-weight: 700; font-size: 0.92rem; margin-top: 12px; }
+.post dd { color: var(--ink-soft); white-space: pre-wrap; }
+.post .body { color: var(--ink-soft); white-space: pre-wrap; margin-top: 10px; }
+.post .evaluation { margin-top: 14px; padding: 10px 14px; border-left: 3px solid var(--press); background: var(--press-soft); border-radius: 0 10px 10px 0; font-size: 0.93rem; }
+.post .responses { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 6px; }
+.post .response { margin-top: 12px; padding-left: 16px; border-left: 2px solid var(--line); }
+.post.illustrative { border-style: dashed; }
+.post-label { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; font-weight: 700; color: #7a5d08; margin-bottom: 6px; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.tag-evidence { background: var(--press-soft); color: var(--press); }
+.tag-speculation { background: var(--frameworks-soft); color: var(--frameworks); }
+.tag-creative { background: #fdf3d7; color: #7a5d08; }
+.empty { color: var(--ink-soft); font-style: italic; margin-top: 18px; max-width: 64ch; }
+
+table.rules { width: 100%; max-width: 900px; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+table.rules th, table.rules td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.rules th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+table.rules td:first-child { font-family: "Fraunces", Georgia, serif; font-weight: 600; white-space: nowrap; }
+table.rules td:last-child { color: var(--ink-soft); }
+@media (max-width: 640px) { table.rules td:first-child { white-space: normal; } }
+
+.measures { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.measures .figure { font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; color: var(--ink); margin: 2px 0 6px; }
