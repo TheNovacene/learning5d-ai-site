@@ -42,3 +42,4 @@ table.rules td:last-child { color: var(--ink-soft); }
 
 .measures { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .measures .figure { font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; color: var(--ink); margin: 2px 0 6px; }
+.inscription { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.2rem; color: var(--accent); margin: 18px 0 0; max-width: 60ch; }

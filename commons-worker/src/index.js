@@ -26,6 +26,8 @@ const COURSES = ['VA101', 'VN201', 'FL202', 'OS301', 'GR401', 'school'];
 const KINDS = ['evidence', 'speculation', 'creative'];
 const EXPOSURE = ['read-commons-first', 'did-not-read-commons', 'not-sure'];
 const STANCES = ['question', 'challenge', 'support', 'alternative-evidence'];
+// Optional study tag for cohort pilots (see commons/cohort-0.md).
+const PHASES = ['baseline', 'module', 'peer', 'revisit', 'unseen'];
 const LINK_HOSTS = ['learning5d.ai', 'learning5d.com', 'github.com', 'doi.org', 'zenodo.org',
   'verse-ality.com', 'glyphonics.com', 'theversenet.com'];
 const MAX_PASS_DAYS = 30;
@@ -226,6 +228,7 @@ function validatePost(body) {
   p.kind = oneOf(body.kind, 'kind', KINDS, errors);
   p.exposure = oneOf(body.exposure, 'exposure', EXPOSURE, errors);
   p.title = str(body.title, 'title', 120, errors, { min: 4 });
+  if (body.phase !== undefined) p.phase = oneOf(body.phase, 'phase', PHASES, errors);
 
   if (p.space === 'course' || p.space === 'field-report') {
     p.course = oneOf(body.course, 'course', COURSES, errors);
@@ -260,6 +263,7 @@ function validateResponse(body) {
   p.stance = oneOf(body.stance, 'stance', STANCES, errors);
   p.kind = oneOf(body.kind, 'kind', KINDS, errors);
   p.exposure = 'read-commons-first';
+  if (body.phase !== undefined) p.phase = oneOf(body.phase, 'phase', PHASES, errors);
   if (p.kind === 'evidence') p.setting = str(body.setting, 'setting', 300, errors);
   p.body = str(body.body, 'body', 1500, errors, { min: 20 });
   attest(body, errors);
