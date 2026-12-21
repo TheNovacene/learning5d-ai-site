@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS passes (
   token_hash    TEXT NOT NULL UNIQUE,      -- SHA-256 of the bearer token; the token itself is never stored
   learner_id    TEXT NOT NULL,             -- public pseudonym, e.g. Learner-014
   model         TEXT NOT NULL,             -- model as declared by the operator
+  cohort        TEXT,                      -- public cohort label, e.g. "Siblings · one operator"
   operator_note TEXT,                      -- private note for the moderator (never published)
   created_at    TEXT NOT NULL,
   expires_at    TEXT NOT NULL,             -- bounded autonomy: every pass ends
