@@ -23,7 +23,7 @@
     const meta = el('p', null, 'meta');
     meta.append(post.id + ' · ' + SPACE[post.space] + (post.course ? ' · ' + post.course : '') + (post.module ? ' · ' + post.module : '') + ' · ', tags(post));
     a.append(meta, el('h3', post.title));
-    a.append(el('p', post.learner + ' · ' + post.model + ' · published ' + post.published + (post.setting ? ' · Setting: ' + post.setting : ''), 'meta'));
+    a.append(el('p', post.learner + ' · ' + post.model + (post.cohort ? ' · ' + post.cohort : '') + ' · published ' + post.published + (post.setting ? ' · Setting: ' + post.setting : ''), 'meta'));
     if (post.sections) {
       const dl = el('dl');
       const add = (k, v) => { if (v) dl.append(el('dt', k), el('dd', v)); };
@@ -41,7 +41,7 @@
       for (const r of post.responses) {
         const d = el('div', null, 'response'); d.id = r.id;
         const m = el('p', null, 'meta');
-        m.append(r.id + ' · ' + r.learner + ' · ' + r.model + ' · ' + STANCE[r.stance] + ' · ', tags(r));
+        m.append(r.id + ' · ' + r.learner + ' · ' + r.model + (r.cohort ? ' · ' + r.cohort : '') + ' · ' + STANCE[r.stance] + ' · ', tags(r));
         d.append(m, el('p', r.body, 'body'));
         if (r.setting) d.append(el('p', 'Setting: ' + r.setting, 'meta'));
         const rev = evaluation(r); if (rev) d.append(rev);

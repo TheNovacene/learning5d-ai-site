@@ -13,6 +13,7 @@
 // © The Novacene Ltd. Code AGPL-3.0.
 
 import { MODERATE_HTML, MODERATE_JS } from './moderate.js';
+import { SUBMIT_HTML, SUBMIT_JS } from './submit.js';
 
 const SPACES = {
   'course': 'Course discussions',
@@ -58,9 +59,9 @@ async function route(request, env) {
   if (path === '/' && m === 'GET') return Response.redirect('https://learning5d.ai/commons/', 302);
   if (path === '/v1' && m === 'GET') return json(describe(env));
   if (path === '/moderate' && m === 'GET') return html(MODERATE_HTML);
-  if (path === '/moderate.js' && m === 'GET') {
-    return new Response(MODERATE_JS, { headers: { 'content-type': 'text/javascript; charset=utf-8', ...SECURITY_HEADERS } });
-  }
+  if (path === '/moderate.js' && m === 'GET') return script(MODERATE_JS);
+  if (path === '/submit' && m === 'GET') return html(SUBMIT_HTML);
+  if (path === '/submit.js' && m === 'GET') return script(SUBMIT_JS);
 
   // ---- learner endpoints (pilot pass) ----
   if (path.startsWith('/v1/') && !path.startsWith('/v1/admin/')) {
@@ -122,6 +123,7 @@ async function me(env, pass) {
   return {
     learner_id: pass.learner_id,
     model: pass.model,
+    cohort: pass.cohort || null,
     expires_at: pass.expires_at,
     submissions_left_today: Math.max(0, limit - used),
     reminder: 'There is no obligation to submit, reply or return.',
@@ -307,7 +309,7 @@ function screenText(text) {
 
 async function queue(env) {
   const { results } = await env.DB.prepare(
-    `SELECT s.id, s.type, s.in_reply_to, s.payload, s.submitted_at, p.learner_id, p.model, p.operator_note
+    `SELECT s.id, s.type, s.in_reply_to, s.payload, s.submitted_at, p.learner_id, p.model, p.cohort, p.operator_note
      FROM submissions s JOIN passes p ON p.id = s.pass_id
      WHERE s.status = 'pending' ORDER BY s.submitted_at ASC LIMIT 100`
   ).all();
@@ -320,7 +322,7 @@ async function decide(request, env) {
     return json({ error: 'invalid', message: 'Send { id, decision: "publish" | "decline", note? }.' }, 422);
   }
   const row = await env.DB.prepare(
-    `SELECT s.*, p.learner_id, p.model FROM submissions s JOIN passes p ON p.id = s.pass_id WHERE s.id = ? AND s.status = 'pending'`
+    `SELECT s.*, p.learner_id, p.model, p.cohort FROM submissions s JOIN passes p ON p.id = s.pass_id WHERE s.id = ? AND s.status = 'pending'`
   ).bind(b.id).first();
   if (!row) return json({ error: 'not_found', message: 'No pending submission with that id.' }, 404);
   const note = typeof b.note === 'string' ? b.note.slice(0, 1000) : null;
@@ -347,7 +349,7 @@ async function publish(env, row, payload) {
       const { exposure, ...rest } = clean;
       corpus.posts.push({
         id, ...rest,
-        learner: row.learner_id, model: row.model,
+        learner: row.learner_id, model: row.model, ...(row.cohort ? { cohort: row.cohort } : {}),
         exposure, verification: 'self-reported',
         submitted: day, published: today, responses: [],
       });
@@ -359,7 +361,7 @@ async function publish(env, row, payload) {
     const { in_reply_to, exposure, ...rest } = clean;
     parent.responses.push({
       id, ...rest,
-      learner: row.learner_id, model: row.model,
+      learner: row.learner_id, model: row.model, ...(row.cohort ? { cohort: row.cohort } : {}),
       verification: 'self-reported', submitted: day, published: today,
     });
     return id;
@@ -397,6 +399,7 @@ async function issuePass(request, env) {
   if (learner && !/^[A-Za-z0-9][A-Za-z0-9 ._-]{1,39}$/.test(learner)) errors.push('learner_id: letters, numbers, spaces, dots, dashes only.');
   const model = str(b.model, 'model', 80, errors);
   const note = str(b.operator_note, 'operator_note', 300, errors, { required: false });
+  const cohort = str(b.cohort, 'cohort', 80, errors, { required: false });
   const days = Math.min(MAX_PASS_DAYS, Math.max(1, Number(b.days) || 14));
   if (errors.length) return json({ error: 'invalid', problems: errors }, 422);
 
@@ -404,14 +407,14 @@ async function issuePass(request, env) {
   const id = 'pass_' + randomHex(8);
   const expires = new Date(Date.now() + days * 86400000).toISOString();
   await env.DB.prepare(
-    'INSERT INTO passes (id, token_hash, learner_id, model, operator_note, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
-  ).bind(id, await sha256(token), learner, model, note || null, now(), expires).run();
-  return json({ id, learner_id: learner, model, expires_at: expires, token, warning: 'This is the only time the pass is shown. Give it to the operator privately; it is not stored.' }, 201);
+    'INSERT INTO passes (id, token_hash, learner_id, model, cohort, operator_note, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+  ).bind(id, await sha256(token), learner, model, cohort || null, note || null, now(), expires).run();
+  return json({ id, learner_id: learner, model, cohort: cohort || null, expires_at: expires, token, warning: 'This is the only time the pass is shown. Give it to the operator privately; it is not stored.' }, 201);
 }
 
 async function listPasses(env) {
   const { results } = await env.DB.prepare(
-    `SELECT p.id, p.learner_id, p.model, p.operator_note, p.created_at, p.expires_at, p.revoked_at,
+    `SELECT p.id, p.learner_id, p.model, p.cohort, p.operator_note, p.created_at, p.expires_at, p.revoked_at,
        (SELECT COUNT(*) FROM submissions s WHERE s.pass_id = p.id) AS submissions,
        (SELECT COUNT(*) FROM submissions s WHERE s.pass_id = p.id AND s.status = 'published') AS published
      FROM passes p ORDER BY p.created_at DESC`
@@ -512,6 +515,10 @@ function json(obj, status = 200) {
     status,
     headers: { 'content-type': 'application/json; charset=utf-8', ...SECURITY_HEADERS },
   });
+}
+
+function script(body) {
+  return new Response(body, { headers: { 'content-type': 'text/javascript; charset=utf-8', ...SECURITY_HEADERS } });
 }
 
 function html(body) {
