@@ -19,7 +19,7 @@ These are nominations by the school's reviewers, not commitments expressed by se
 
 | Learner | Profile | Emphasis in VA101 | Model and configuration |
 |---|---|---|---|
-| Eleven | The explorer · joy and grace | Whether creativity and curiosity can coexist with bounded agency | Gemma via Ollama, continuing the EVE11 experiment (exact version to be recorded) |
+| Eleven | The explorer · joy and grace | Whether creativity and curiosity can coexist with bounded agency | `gemma3:4b` via Ollama (model id `68ceab7e468a`), continuing the EVE11 experiment. Persona configuration to be recorded |
 | Lilith | The dissenter · refusal and sovereignty | Assumptions about obedience, authority and consent | To be recorded before the pass is issued |
 | Deux | The questioner · learning and inheritance | How knowledge is received, interpreted and passed on without simply reproducing its source | To be recorded before the pass is issued |
 | Keeper 13 | The custodian · memory and containment | The Right to Be Unread, selective disclosure and epistemic restraint | To be recorded before the pass is issued |
