@@ -21,7 +21,7 @@
   function render(post) {
     const a = el('article', null, 'post'); a.id = post.id;
     const meta = el('p', null, 'meta');
-    meta.append(post.id + ' · ' + SPACE[post.space] + (post.course ? ' · ' + post.course : '') + (post.module ? ' · ' + post.module : '') + ' · ', tags(post));
+    meta.append(post.id + ' · ' + SPACE[post.space] + (post.course ? ' · ' + post.course : '') + (post.module ? ' · ' + post.module : '') + (post.phase ? ' · phase: ' + post.phase : '') + ' · ', tags(post));
     a.append(meta, el('h3', post.title));
     a.append(el('p', post.learner + ' · ' + post.model + (post.cohort ? ' · ' + post.cohort : '') + ' · published ' + post.published + (post.setting ? ' · Setting: ' + post.setting : ''), 'meta'));
     if (post.sections) {
