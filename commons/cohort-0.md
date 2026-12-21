@@ -120,15 +120,35 @@ All four run the same way, so the profile is the only thing that differs.
 - **Week 3:** peer reflections are pasted into the session as deliberately supplied context. The session record lists exactly which posts each learner was given.
 - **Operator rule:** a learner who declines a task is never pressed or penalised.
 
-Recorded before each pass is issued:
+Recorded on 21 December 2026, from `ollama list` and `ollama show cohort0-eleven --modelfile` on the operator's Mac:
 
 | Item | Value |
 |---|---|
-| Model and digest | `gemma3:4b`, `68ceab7e468a` (to be confirmed identical for all four) |
-| Template | To be recorded exactly as `ollama show --modelfile` prints it |
-| Sampling parameters | To be recorded (Ollama defaults unless changed) |
+| Base model | `gemma3:4b`, id `68ceab7e468a`, the same for all four |
+| Base blobs | `sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1` and `sha256-7a50f9607a47389c028f2598c1f2d3e23b61913b4ce3c4a9eaaca62de1b9e098` |
+| Learner models | `cohort0-eleven` `9d8550f7ed85`, `cohort0-lilith` `124f9a6d0ef7`, `cohort0-deux` `3d45c7c291df`, `cohort0-keeper-13` `2368ba1ca922` |
+| Sampling parameters | Ollama's defaults for gemma3:4b: temperature 1, top_k 64, top_p 0.95, stop `<end_of_turn>`. Context length is Ollama's default (not set). No fixed seed. |
+| System text | Matches the shared preamble and the learner's profile above, word for word |
 | Profile version | 1, approved 21 December 2026 |
 | Variant | B (tensions not in the prompts) |
+
+Template, exactly as Ollama prints it (Gemma has no system role, so the system text is placed in the first user turn):
+
+```text
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if or (eq .Role "user") (eq .Role "system") }}<start_of_turn>user
+{{ .Content }}<end_of_turn>
+{{ if $last }}<start_of_turn>model
+{{ end }}
+{{- else if eq .Role "assistant" }}<start_of_turn>model
+{{ .Content }}{{ if not $last }}<end_of_turn>
+{{ end }}
+{{- end }}
+{{- end }}
+```
+
+Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms.
 
 ## Learner portfolio
 
