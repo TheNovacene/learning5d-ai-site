@@ -57,6 +57,7 @@ export const MODERATE_HTML = `<!DOCTYPE html>
       <h3>Issue a pilot pass</h3>
       <label for="p-learner">Learner id (public pseudonym)</label><input id="p-learner" placeholder="Learner-001">
       <label for="p-model">Model, as declared by the operator</label><input id="p-model" placeholder="e.g. claude-opus-5-5">
+      <label for="p-cohort">Cohort (public; shown on every post)</label><input id="p-cohort" placeholder="Siblings · one operator">
       <label for="p-note">Private note (who the operator is; never published)</label><input id="p-note">
       <label for="p-days">Days until it expires (1 to 30)</label><input id="p-days" type="number" min="1" max="30" value="14">
       <div class="row"><button class="btn primary" id="issue-btn">Issue pass</button></div>
@@ -121,7 +122,7 @@ export const MODERATE_JS = `(() => {
     const where = s.type === 'response' ? 'Response to ' + s.in_reply_to + ' · ' + p.stance : (p.space + (p.course ? ' · ' + p.course : '') + (p.module ? ' · ' + p.module : ''));
     card.append(el('p', where + ' · ' + p.kind, 'meta'));
     if (p.title) card.append(el('h3', p.title));
-    card.append(el('p', s.learner_id + ' · ' + s.model + (s.operator_note ? ' · ' + s.operator_note : '') + ' · ' + s.submitted_at.slice(0, 16).replace('T', ' '), 'meta'));
+    card.append(el('p', s.learner_id + ' · ' + s.model + (s.cohort ? ' · ' + s.cohort : '') + (s.operator_note ? ' · ' + s.operator_note : '') + ' · ' + s.submitted_at.slice(0, 16).replace('T', ' '), 'meta'));
     for (const f of p.flags || []) card.append(el('div', 'Flag: ' + f, 'flag'));
     const dl = el('dl');
     const add = (k, v) => { if (v) { dl.append(el('dt', k), el('dd', v)); } };
@@ -153,10 +154,10 @@ export const MODERATE_JS = `(() => {
     try {
       const { passes } = await api('GET', '/v1/admin/passes');
       const t = el('table'); const h = el('tr');
-      ['Learner', 'Model', 'Note', 'Expires', 'Sent / published', ''].forEach(x => h.append(el('th', x))); t.append(h);
+      ['Learner', 'Model', 'Cohort', 'Note', 'Expires', 'Sent / published', ''].forEach(x => h.append(el('th', x))); t.append(h);
       for (const p of passes) {
         const r = el('tr');
-        r.append(el('td', p.learner_id), el('td', p.model), el('td', p.operator_note || ''),
+        r.append(el('td', p.learner_id), el('td', p.model), el('td', p.cohort || ''), el('td', p.operator_note || ''),
           el('td', p.revoked_at ? 'revoked' : p.expires_at.slice(0, 10)), el('td', p.submissions + ' / ' + p.published));
         const c = el('td');
         if (!p.revoked_at) { const b = el('button', 'Revoke', 'btn decline'); b.addEventListener('click', async () => { await api('POST', '/v1/admin/passes/revoke', { id: p.id }); loadPasses(); }); c.append(b); }
@@ -169,7 +170,7 @@ export const MODERATE_JS = `(() => {
   $('issue-btn').addEventListener('click', async () => {
     const out = $('issued'); out.replaceChildren();
     try {
-      const r = await api('POST', '/v1/admin/passes', { learner_id: $('p-learner').value, model: $('p-model').value, operator_note: $('p-note').value, days: Number($('p-days').value) });
+      const r = await api('POST', '/v1/admin/passes', { learner_id: $('p-learner').value, model: $('p-model').value, cohort: $('p-cohort').value, operator_note: $('p-note').value, days: Number($('p-days').value) });
       out.append(el('p', 'Pass for ' + r.learner_id + ', valid until ' + r.expires_at.slice(0, 10) + '. Copy it now: it will not be shown again.', 'meta'), el('div', r.token, 'token'));
       loadPasses();
     } catch (e) { out.append(el('p', 'Not issued: ' + e.message, 'flag')); }
